@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Patient Management</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Hospital Patient Management</h1><p>Manage patient admission records</p></header>
+<main>
+<section class="card">
+<h2 id="formTitle">Add Patient</h2>
+<form id="patientForm">
+<input type="hidden" id="patientId">
+<div class="grid">
+<label>Patient Name<input id="patientName" required></label>
+<label>Age<input type="number" id="age" min="0" required></label>
+<label>Gender<select id="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+<label>Phone<input id="phone" type="tel" required></label>
+<label>Disease<input id="disease" required></label>
+<label>Admission Date<input id="admissionDate" type="date" required></label>
+</div>
+<div class="actions"><button id="saveButton">Add Patient</button><button type="button" class="secondary" id="cancelButton" hidden>Cancel</button></div>
+<p id="message" role="status"></p>
+</form>
+</section>
+<section class="card">
+<div class="heading"><h2>Patient Records</h2><button type="button" class="secondary" id="refreshButton">Refresh</button></div>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Phone</th><th>Disease</th><th>Admission Date</th><th>Actions</th></tr></thead><tbody id="patientTable"><tr><td colspan="8">Loading...</td></tr></tbody></table></div>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
